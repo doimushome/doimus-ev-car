@@ -1,0 +1,48 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "car_name": {
+        "type": "string",
+        "title": "Car name",
+        "default": "My EV",
+        "description": "Used together with the battery size for the simple single-car setup. Multiple cars are managed from the EV sheet in the app."
+      },
+      "battery_kwh": {
+        "type": "number",
+        "title": "Usable battery (kWh)",
+        "default": 60,
+        "minimum": 1,
+        "maximum": 250,
+        "description": "The car's usable battery capacity. Used to turn energy added into a charge percentage."
+      },
+      "efficiency": {
+        "type": "number",
+        "title": "Charging efficiency",
+        "default": 0.9,
+        "minimum": 0.5,
+        "maximum": 1,
+        "advanced": true,
+        "description": "Fraction of the charger's delivered energy that reaches the battery (AC home charging is typically ~0.85-0.95)."
+      },
+      "alert_at_80": {
+        "type": "boolean",
+        "title": "Alert around 80%",
+        "default": true
+      },
+      "alert_at_100": {
+        "type": "boolean",
+        "title": "Alert at 100% / full",
+        "default": true
+      },
+      "baseline_default_soc": {
+        "type": "number",
+        "title": "Default starting charge (%)",
+        "minimum": 0,
+        "maximum": 100,
+        "advanced": true,
+        "description": "Used as the starting level for cars that cannot report it. Leave empty to be asked each charge."
+      }
+    }
+  }
+}

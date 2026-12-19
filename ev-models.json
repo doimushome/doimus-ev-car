@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "note": "Approximate usable battery capacities (kWh) for quick pick only. They vary by model year, trim and software; the manual capacity field always wins. Verify against the vehicle's spec sheet when precision matters.",
+  "brands": [
+    {
+      "brand": "Audi",
+      "models": [
+        { "name": "Q4 e-tron 40", "batteryKwh": 52 },
+        { "name": "Q4 e-tron 50", "batteryKwh": 77 }
+      ]
+    },
+    {
+      "brand": "BMW",
+      "models": [
+        { "name": "i3 (120 Ah)", "batteryKwh": 38 }
+      ]
+    },
+    {
+      "brand": "Citroen",
+      "models": [
+        { "name": "e-C4", "batteryKwh": 46 }
+      ]
+    },
+    {
+      "brand": "Cupra",
+      "models": [
+        { "name": "Born 58", "batteryKwh": 58 },
+        { "name": "Born 77", "batteryKwh": 77 }
+      ]
+    },
+    {
+      "brand": "Dacia",
+      "models": [
+        { "name": "Spring Electric", "batteryKwh": 27 }
+      ]
+    },
+    {
+      "brand": "Fiat",
+      "models": [
+        { "name": "500e", "batteryKwh": 37 }
+      ]
+    },
+    {
+      "brand": "Hyundai",
+      "models": [
+        { "name": "Kona Electric 64", "batteryKwh": 64 },
+        { "name": "Ioniq 5 Long Range", "batteryKwh": 73 }
+      ]
+    },
+    {
+      "brand": "Kia",
+      "models": [
+        { "name": "e-Niro 64", "batteryKwh": 64 },
+        { "name": "EV6 Long Range", "batteryKwh": 77 }
+      ]
+    },
+    {
+      "brand": "Nissan",
+      "models": [
+        { "name": "Leaf 40", "batteryKwh": 38 },
+        { "name": "Leaf e+ 62", "batteryKwh": 59 }
+      ]
+    },
+    {
+      "brand": "Opel",
+      "models": [
+        { "name": "Corsa-e", "batteryKwh": 46 },
+        { "name": "Mokka-e", "batteryKwh": 46 }
+      ]
+    },
+    {
+      "brand": "Peugeot",
+      "models": [
+        { "name": "e-208", "batteryKwh": 46 },
+        { "name": "e-2008", "batteryKwh": 46 }
+      ]
+    },
+    {
+      "brand": "Polestar",
+      "models": [
+        { "name": "Polestar 2 Long Range", "batteryKwh": 75 }
+      ]
+    },
+    {
+      "brand": "Renault",
+      "models": [
+        { "name": "Zoe ZE50", "batteryKwh": 52 },
+        { "name": "Megane E-Tech EV60", "batteryKwh": 60 }
+      ]
+    },
+    {
+      "brand": "Skoda",
+      "models": [
+        { "name": "Enyaq iV 80", "batteryKwh": 77 }
+      ]
+    },
+    {
+      "brand": "Tesla",
+      "models": [
+        { "name": "Model 3 Standard", "batteryKwh": 60 },
+        { "name": "Model 3 Long Range", "batteryKwh": 75 },
+        { "name": "Model Y Standard", "batteryKwh": 60 },
+        { "name": "Model Y Long Range", "batteryKwh": 75 }
+      ]
+    },
+    {
+      "brand": "Volkswagen",
+      "models": [
+        { "name": "e-Up!", "batteryKwh": 32 },
+        { "name": "ID.3 Pro", "batteryKwh": 58 },
+        { "name": "ID.4", "batteryKwh": 77 }
+      ]
+    }
+  ]
+}

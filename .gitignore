@@ -1,0 +1,9 @@
+node_modules/
+*.log
+
+# Plugin runtime state (master switch; car profiles live in hub config)
+doimus-ev-car.json
+
+# Local secrets / env
+.env
+.env.*
