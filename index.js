@@ -99,10 +99,9 @@ function isChargingStatus(status) {
 }
 
 function isConnected(values, powerW) {
-  if (values && values.outlet_in_use === true) return true;
-  if (SESSION_STATUSES.has(normalizeStatus(values && values.connector_status))) return true;
-  if (Number.isFinite(powerW) && powerW > CHARGING_POWER_W) return true;
-  return false;
+  return Boolean(values && values.outlet_in_use === true) ||
+    SESSION_STATUSES.has(normalizeStatus(values && values.connector_status)) ||
+    (Number.isFinite(powerW) && powerW > CHARGING_POWER_W);
 }
 
 function formatEta(minutes) {
@@ -430,12 +429,12 @@ function buildView(current) {
     soc = s.realSoc;
     baselineKnown = true;
   } else if (batteryKwh !== null && batteryKwh > 0) {
+    const added = energyKwh !== null ? (energyKwh * efficiency / batteryKwh) * 100 : null;
     if (s.baselineSoc !== null) {
-      addedPct = energyKwh !== null ? (energyKwh * efficiency / batteryKwh) * 100 : 0;
-      soc = clamp(s.baselineSoc + addedPct, 0, 100);
+      soc = clamp(s.baselineSoc + (added || 0), 0, 100);
       baselineKnown = true;
-    } else if (energyKwh !== null) {
-      addedPct = (energyKwh * efficiency / batteryKwh) * 100;
+    } else if (added !== null) {
+      addedPct = added;
     }
   }
 
@@ -445,7 +444,6 @@ function buildView(current) {
     base.soc_pct = Math.round(soc);
     base.soc_display = `${Math.round(soc)}%`;
   } else {
-    base.soc_pct = "";
     base.soc_display = baselineKnown ? "—" : "Set starting level";
   }
 
@@ -734,10 +732,12 @@ function __setNow(fn) {
 }
 function __status() {
   if (!state) return null;
+  const car = activeCar(state.cfg);
+  const primary = primarySession(state);
   return {
     enabled: state.enabled,
     cars: state.cfg.cars.length,
-    activeCarId: activeCar(state.cfg) ? activeCar(state.cfg).id : null,
+    activeCarId: car ? car.id : null,
     sessions: [...state.sessions.values()].map((s) => ({
       id: s.id,
       connected: s.connected,
@@ -745,16 +745,13 @@ function __status() {
       alert100: s.alert100,
       energyKwh: s.sessionEnergyKwh,
     })),
-    primaryId: primarySession(state) ? primarySession(state).id : null,
+    primaryId: primary ? primary.id : null,
     subtitle: state.subtitle,
   };
 }
 function __session(id) {
   if (!state) return null;
   return state.sessions.get(id) || null;
-}
-function __primary() {
-  return state ? primarySession(state) : null;
 }
 
 module.exports = {
@@ -765,5 +762,4 @@ module.exports = {
   __setNow,
   __status,
   __session,
-  __primary,
 };
