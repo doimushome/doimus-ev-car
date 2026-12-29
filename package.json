@@ -1,6 +1,6 @@
 {
   "name": "doimus-ev-car",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local EV charging intelligence: estimate car state of charge from charger energy and alert at 80/100%.",
   "license": "MIT",
   "main": "index.js",
